@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butter Nails</title>
+<meta name="claude:search" content="صفحة رئيسية وحجز طلبات لـ Butter Nails، متجر أظافر. شعار متحرك لزجاجة طلاء تصب لونها بنفس بني كلمة Nails. تختار الزبونة أظافر كلاسيك أو بدزاين، ثم اللون والطول والشكل والتاريخ المتاح، ويصل الطلب عبر واتساب. تصميم كريمي وأخضر زيتي بالعربية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: cream hero with the pouring logo, two big photo cards, and an order sheet that opens over the page. */
+:root{
+  --ink:#4a3530; --rose:#6b7d5c; --blush:#fbedbd; --petal:#f3deaa; --gold:#8a5f55; --line:#e8d49c; --paper:#fff5d1; --plum:#6b5b95; --deep:#3a2722; --body:'Tajawal',system-ui,sans-serif;
+  --display:'Amiri','Tajawal',serif; --latin:'Cormorant Garamond',Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.3}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--paper);padding:18px 20px 56px;text-align:center;position:relative;overflow:hidden}
+.stage{position:relative;width:min(600px,94%);aspect-ratio:1050/600;margin:-4% auto -6%;cursor:pointer}
+.stage canvas,.stage .layer{position:absolute;inset:0;width:100%;height:100%}
+#bottle{position:absolute;will-change:transform}
+.hero h1{font-family:'El Messiri','Tajawal',sans-serif;font-weight:500;line-height:1.5;font-size:clamp(28px,5.6vw,50px);max-width:15em;margin:6px auto 14px}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero p{max-width:30em;margin:0 auto 26px;font-size:19px;color:#6b5048}
+.cta{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:13px 30px;font-weight:700;cursor:pointer;text-decoration:none}
+.cta:hover{background:var(--rose)}
+.perks{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-size:15px;color:#6b5048;padding:0;list-style:none}
+.perks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-end:8px}
+</style>
+<header class="hero">
+  <div class="stage" id="stage" role="img" aria-label="Butter Nails: زجاجة طلاء تصب اللون على الشعار">
+    <canvas id="liquid"></canvas>
+    <img class="layer" src="logo_light.png" alt="" width="1050" height="600">
+    <img id="bottle" src="bottle_light.png" alt="" style="left:58.67%;top:12.83%;width:26.38%;height:28.67%;transform-origin:4.3% 74%">
+  </div>
+  <h1>أظافرك تكمّل <em>إطلالتك</em>، وموعدك ينتظرك</h1>
+  <p>اختاري اللون والشكل أو ارفقي تصميمك، وإحنا نجهّزها لك بإتقان. الجدول يمتلئ بسرعة، فاحجزي موعدك قبل لا يروح.</p>
+  <a class="cta" href="#choose">ابدأي طلبك الحين</a>
+  <ul class="perks"><li>تفصيل على مقاس يدك</li><li>تواصل مباشر عبر واتساب</li><li>الدفع بعد تأكيد الطلب</li></ul>
+</header>
+
+<style>
+.choose{max-width:920px;margin:0 auto;padding:44px 16px 56px}
+.choose h2{text-align:center;font-size:34px;margin-bottom:6px}
+.choose .sub{text-align:center;color:#85695f;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{aspect-ratio:1/1;border:0;border-radius:26px;padding:0;cursor:pointer;position:relative;overflow:hidden;background:var(--blush);box-shadow:0 10px 30px -14px rgba(90,70,30,.4);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card svg,.card .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .label{position:absolute;inset-inline:0;bottom:0;padding:44px 12px 16px;background:linear-gradient(transparent,rgba(74,53,48,.82));color:#fff;font-family:var(--display);font-size:clamp(18px,4.4vw,28px);text-align:center}
+.card .label small{display:block;font-family:var(--body);font-size:clamp(12px,2.8vw,15px);opacity:.88;margin-top:2px}
+@media (max-width:420px){.cards{gap:12px}}
+</style>
+
+<main class="choose" id="choose">
+  <h2>وش تبغين اليوم؟</h2>
+  <p class="sub">اضغطي على الخيار المناسب لك</p>
+  <div class="cards">
+    <button class="card" id="cardClassic" type="button" aria-label="أظافر كلاسيك"><span id="artClassic"></span><span class="label">أظافر كلاسيك<small>اختاري اللون والطول والشكل</small></span></button>
+    <button class="card" id="cardDesign" type="button" aria-label="أظافر بدزاين"><span id="artDesign"></span><span class="label">أظافر بدزاين<small>ارفقي تصميمك ونطبّقه لك</small></span></button>
+  </div>
+</main>
+
+
+
+
+
+<style>
+.sheet{--ink:#4a3530;--rose:#6b7d5c;--blush:#fbedbd;--petal:#f3deaa;--gold:#8a5f55;--line:#e8d49c;--paper:#fff5d1;color:var(--ink);position:fixed;inset:0;background:var(--paper);z-index:20;overflow-y:auto;display:none}
+.sheet.open{display:block}
+.sheet-in{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:2;border-bottom:1px solid var(--line);margin-bottom:18px}
+.topbar h2{font-size:22px}
+.back{background:var(--blush);border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}
+.step{margin:0 0 30px}
+.step>h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.step>h3 .n{width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;display:inline-grid;place-items:center;font-size:15px;font-family:var(--body);font-weight:700;flex:none}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:76px;border:2px solid var(--line);border-radius:16px;background:#fff;padding:8px 4px 6px;cursor:pointer;text-align:center;font-size:13px;line-height:1.3}
+.sw i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 5px;border:1px solid rgba(0,0,0,.12)}
+.sw[aria-pressed=true],.pill[aria-pressed=true],.shape[aria-pressed=true]{border-color:var(--rose);background:var(--blush);box-shadow:0 0 0 2px var(--rose) inset}
+.pill{border:2px solid var(--line);background:#fff;border-radius:999px;min-width:64px;padding:6px 16px;cursor:pointer;font-weight:700;text-transform:uppercase}
+.shape{width:92px;border:2px solid var(--line);border-radius:16px;background:#fff;padding:8px 4px 6px;cursor:pointer;text-align:center;font-size:13px}
+.shape svg{width:34px;height:60px;display:block;margin:0 auto 4px}
+.field{display:block;width:100%;border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px}
+.field:focus{border-color:var(--rose);outline:none}
+.hint{font-size:14px;color:#85695f;margin:8px 0 0}
+.dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.day{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;text-align:center;line-height:1.3}
+.day b{display:block;font-size:20px;font-family:var(--display)}
+.day span{font-size:13px;color:#85695f}
+.day[aria-pressed=true]{border-color:var(--rose);background:var(--rose);color:#fff}
+.day[aria-pressed=true] span{color:#fff}
+.day:disabled{background:#f3e7c4;color:#b3a58a;cursor:not-allowed;text-decoration:line-through;border-color:#ecdcae}
+.day:disabled span{color:#b3a58a}
+.nodates{background:#fff3e0;border:1px solid #f0cf9a;border-radius:14px;padding:14px;color:#6b4a12}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+.drop{display:block;border:2px dashed var(--rose);border-radius:18px;background:var(--blush);padding:22px;text-align:center;cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.thumbs div{position:relative;width:84px;height:84px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:3px;inset-inline-start:3px;border:0;border-radius:50%;width:24px;height:24px;background:rgba(74,53,48,.8);color:#fff;cursor:pointer;line-height:1}
+.err{color:#b3261e;font-weight:700;margin:10px 0 0;min-height:1.4em}
+.submit{width:100%;font-size:19px;padding:15px;border:0;border-radius:16px;background:var(--rose);color:#fff;font-weight:700;cursor:pointer}
+.submit:hover{background:var(--ink)}
+.summary{background:var(--blush);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.summary dt{color:#85695f}
+.summary dd{margin:0;font-weight:700}
+.done{text-align:center;padding-top:30px}
+.done h2{font-size:28px;margin-bottom:8px}
+.done .badge{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:4px 16px;font-size:15px;margin-bottom:14px}
+.steps{text-align:right;max-width:28em;margin:18px auto;padding-inline-start:22px}
+.wa{display:block;text-align:center;text-decoration:none;background:#1f9d55;color:#fff;border-radius:16px;padding:14px;font-weight:700;margin:10px 0}
+.ghost{display:block;width:100%;border:2px solid var(--line);background:#fff;border-radius:16px;padding:11px;cursor:pointer;margin:8px 0}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+ <div class="sheet-in">
+  <div class="topbar"><h2 id="sheetTitle"></h2><button class="back" type="button" id="closeBtn">رجوع</button></div>
+
+  <form id="orderForm" novalidate>
+    <section class="step" id="stColor">
+      <h3><span class="n">1</span>اللون</h3>
+      <div class="opts" id="colors" role="group" aria-label="اختيار اللون"></div>
+      <p class="hint">ما لقيتي لونك؟ اكتبيه هنا:</p>
+      <input class="field" id="customColor" type="text" placeholder="مثال: بيج مع لمعة ذهبية" autocomplete="off">
+    </section>
+
+    <section class="step" id="stDesign">
+      <h3><span class="n">1</span>صورة التصميم</h3>
+      <label class="drop" for="photos"><b>اضغطي لإرفاق صور التصميم</b><br><span class="hint">حتى 5 صور</span></label>
+      <input id="photos" type="file" accept="image/*" multiple hidden>
+      <div class="thumbs" id="thumbs"></div>
+      <h3 style="margin-top:22px;font-size:17px">تعديلات على التصميم (اختياري)</h3>
+      <textarea class="field" id="mods" rows="3" placeholder="مثال: نفس التصميم بس باللون الوردي، وبدون الفراشة"></textarea>
+    </section>
+
+    <section class="step">
+      <h3><span class="n" id="nLen">2</span>الطول</h3>
+      <div class="opts" id="lengths" role="group" aria-label="اختيار الطول"></div>
+    </section>
+
+    <section class="step">
+      <h3><span class="n" id="nShape">3</span>الشكل</h3>
+      <div class="opts" id="shapes" role="group" aria-label="اختيار الشكل"></div>
+    </section>
+
+    <section class="step">
+      <h3><span class="n" id="nDate">4</span>التاريخ المتاح</h3>
+      <div class="dates" id="dates" role="group" aria-label="التواريخ المتاحة"></div>
+      <div class="nodates" id="noDates" hidden>ما فيه مواعيد متاحة حاليًا، فما نقدر نستقبل طلبات جديدة. حاولي مرة ثانية قريبًا.</div>
+      <p class="hint">التواريخ المشطوبة محجوزة بالكامل.</p>
+    </section>
+
+    <section class="step">
+      <h3><span class="n" id="nInfo">5</span>بياناتك</h3>
+      <div class="two">
+        <div><label for="cname" class="hint" style="margin:0 0 4px">الاسم</label><input class="field" id="cname" type="text" autocomplete="name"></div>
+        <div><label for="cphone" class="hint" style="margin:0 0 4px">رقم الواتساب</label><input class="field" id="cphone" type="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+      </div>
+      <p class="hint">ما فيه دفع في الموقع. بعد مراجعة الطلب نتواصل معك على واتساب لاستلام صور يدك والمقاسات، ثم الدفع وموعد التسليم التقريبي.</p>
+    </section>
+
+    <div class="err" id="err" role="alert"></div>
+    <button class="submit" type="submit" id="submitBtn">أرسلي الطلب للمراجعة</button>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <span class="badge" id="ref"></span>
+    <h2>طلبك تحت المراجعة</h2>
+    <p>نتأكد أننا نقدر ننفذ طلبك في الموعد المختار، وبعدها نتواصل معك مباشرة.</p>
+    <div class="summary"><dl id="sumList"></dl></div>
+    <ol class="steps">
+      <li>أرسلي الطلب لنا على واتساب بالزر تحت.</li>
+      <li>بعد القبول، ترسلين صور يدك ونأخذ المقاسات.</li>
+      <li>تدفعين، ونحدد لك موعد التوصيل التقريبي.</li>
+    </ol>
+    <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">أرسلي الطلب عبر واتساب</a>
+    <button class="ghost" type="button" id="copyBtn">نسخ نص الطلب</button>
+    <button class="ghost" type="button" id="againBtn">طلب جديد</button>
+  </div>
+ </div>
+</div>
+
+<script>
+/* ===== إعدادات المتجر: عدّليها هنا ===== */
+const OWNER_WHATSAPP = "";            // رقمك بصيغة دولية بدون + مثال: 9665XXXXXXXX
+const CLOSE_ALL = true;               // true = كل المواعيد مقفلة، false = تفتح حسب FULL_DATES
+const DAYS_AHEAD = 30;                // عدد الأيام القادمة اللي تظهر في الجدول
+const FULL_DATES = ["2026-12-18","2026-12-19","2026-12-25"]; // تواريخ محجوزة بالكامل (أمثلة، عدّليها)
+
+const COLORS = [
+  ["وردي بيبي","#f7c6d6"],["نيود","#d9b49a"],["أحمر","#c8102e"],["عنابي","#6d1230"],
+  ["أسود","#1b1b1f"],["أبيض","#fbfbfb"],["ليلكي","#c9b3ee"],["سماوي","#a9d6f0"],
+  ["أخضر زيتي","#6b7b3c"],["ذهبي","#d4a94a"],["فضي","#c4c8d0"],["فوشي","#d81b7b"]
+];
+const LENGTHS = ["xs","s","m","l","xl","xxl"];
+const SHAPES = [
+  ["Almond","M6 70V40C6 22 15 6 20 5C25 6 34 22 34 40V70Z"],
+  ["Square","M6 70V8Q6 4 10 4H30Q34 4 34 8V70Z"],
+  ["Oval","M6 70V30C6 10 14 3 20 3C26 3 34 10 34 30V70Z"],
+  ["Stiletto","M6 70V46C8 30 16 12 20 1C24 12 32 30 34 46V70Z"],
+  ["Soft square","M6 70V14Q6 5 15 5H25Q34 5 34 14V70Z"],
+  ["Round","M6 70V22Q6 4 20 4Q34 4 34 22V70Z"],
+  ["Ballerina","M6 70L7 42Q9 20 14 6Q20 2 26 6Q31 20 33 42L34 70Z"],
+  ["Coffin","M6 70L6 40L13 4H27L34 40L34 70Z"]
+];
+const $ = id => document.getElementById(id);
+let uid = 0;
+
+/* رسم ظفر */
+function nail(d, fill, deco){
+  const id = "c"+(uid++);
+  let extra = "";
+  if(deco==="french") extra = `<rect x="0" y="0" width="40" height="20" fill="#fff"/>`;
+  if(deco==="dots") extra = `<circle cx="14" cy="26" r="3" fill="#fff"/><circle cx="26" cy="36" r="3" fill="#fff"/><circle cx="16" cy="48" r="3" fill="#fff"/>`;
+  if(deco==="stripe") extra = `<path d="M0 30L40 14M0 44L40 28" stroke="#d4a94a" stroke-width="3"/>`;
+  if(deco==="heart") extra = `<path d="M20 44C10 36 12 28 17 28C19 28 20 30 20 31C20 30 21 28 23 28C28 28 30 36 20 44Z" fill="#fff"/>`;
+  return `<clipPath id="${id}"><path d="${d}"/></clipPath>
+  <g clip-path="url(#${id})"><rect width="40" height="70" fill="${fill}"/>${extra}<rect x="9" y="8" width="5" height="40" rx="2.5" fill="#fff" opacity=".35"/></g>`;
+}
+function handArt(list, bg){
+  const xs=[8,72,136,200,264]; const ys=[56,22,6,22,64];
+  let s=`<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="400" fill="${bg}"/>`;
+  s+=`<circle cx="330" cy="70" r="120" fill="#fff" opacity=".35"/><circle cx="40" cy="360" r="140" fill="#fff" opacity=".25"/>`;
+  list.forEach((n,i)=>{ s+=`<svg x="${xs[i]+30}" y="${ys[i]+60}" width="64" height="130" viewBox="0 0 40 70" overflow="visible">${nail(n[0],n[1],n[2])}</svg>`; });
+  return s+`</svg>`;
+}
+const P = Object.fromEntries(SHAPES);
+$("artClassic").innerHTML = '<img class="photo" src="classic.jpg" alt="أظافر كلاسيك" width="600" height="600">';
+$("artDesign").innerHTML = '<img class="photo" src="design.jpg" alt="أظافر بدزاين" width="600" height="600">';
+
+/* عناصر الاختيار */
+const state = {type:null,color:null,length:null,shape:null,date:null,files:[]};
+function press(container, btn){ container.querySelectorAll("[aria-pressed]").forEach(b=>b.setAttribute("aria-pressed","false")); btn.setAttribute("aria-pressed","true"); }
+
+COLORS.forEach(([name,hex])=>{
+  const b=document.createElement("button"); b.type="button"; b.className="sw"; b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<i style="background:${hex}"></i>${name}`;
+  b.onclick=()=>{ press($("colors"),b); state.color=name; $("customColor").value=""; };
+  $("colors").appendChild(b);
+});
+$("customColor").addEventListener("input",()=>{ if($("customColor").value){ state.color=null; $("colors").querySelectorAll("[aria-pressed]").forEach(b=>b.setAttribute("aria-pressed","false")); }});
+
+LENGTHS.forEach(l=>{
+  const b=document.createElement("button"); b.type="button"; b.className="pill"; b.setAttribute("aria-pressed","false"); b.textContent=l;
+  b.onclick=()=>{ press($("lengths"),b); state.length=l.toUpperCase(); };
+  $("lengths").appendChild(b);
+});
+SHAPES.forEach(([name,d])=>{
+  const b=document.createElement("button"); b.type="button"; b.className="shape"; b.setAttribute("aria-pressed","false");
+  b.dir="ltr";
+  b.innerHTML=`<svg viewBox="0 0 40 70" aria-hidden="true">${nail(d,"#d9b49a")}</svg>${name}`;
+  b.onclick=()=>{ press($("shapes"),b); state.shape=name; };
+  $("shapes").appendChild(b);
+});
+
+
+
+/* التواريخ */
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fDay = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{weekday:"long"});
+const fMon = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{month:"long"});
+let anyFree=false;
+for(let i=1;i<=DAYS_AHEAD;i++){
+  const d=new Date(); d.setDate(d.getDate()+i);
+  const full=CLOSE_ALL||FULL_DATES.includes(iso(d)); if(!full) anyFree=true;
+  const b=document.createElement("button"); b.type="button"; b.className="day"; b.setAttribute("aria-pressed","false"); b.disabled=full;
+  b.innerHTML=`<span>${fDay.format(d)}</span><b>${d.getDate()}</b><span>${fMon.format(d)}</span>`;
+  b.onclick=()=>{ press($("dates"),b); state.date=fDay.format(d)+" "+d.getDate()+" "+fMon.format(d); };
+  $("dates").appendChild(b);
+}
+if(!anyFree){ $("noDates").hidden=false; $("submitBtn").disabled=true; $("submitBtn").style.opacity=.5; }
+
+/* الصور */
+function drawThumbs(){
+  $("thumbs").innerHTML="";
+  state.files.forEach((f,i)=>{
+    const w=document.createElement("div"); const im=document.createElement("img"); im.alt=f.name; im.src=URL.createObjectURL(f);
+    const x=document.createElement("button"); x.type="button"; x.textContent="×"; x.setAttribute("aria-label","حذف الصورة");
+    x.onclick=()=>{ state.files.splice(i,1); drawThumbs(); };
+    w.append(im,x); $("thumbs").appendChild(w);
+  });
+}
+$("photos").addEventListener("change",e=>{
+  for(const f of e.target.files){ if(state.files.length<5) state.files.push(f); }
+  e.target.value=""; drawThumbs();
+});
+
+/* فتح وإغلاق */
+function openSheet(type){
+  state.type=type; $("orderForm").hidden=false; $("done").hidden=true;
+  const design = type==="design";
+  $("sheetTitle").textContent = design ? "أظافر بدزاين" : "أظافر كلاسيك";
+  $("stColor").hidden = design; $("stDesign").hidden = !design;
+  $("nLen").textContent=2; $("nShape").textContent=3; $("nDate").textContent=4; $("nInfo").textContent=5;
+  $("err").textContent="";
+  $("sheet").classList.add("open"); document.body.style.overflow="hidden"; $("sheet").scrollTop=0;
+}
+function closeSheet(){ $("sheet").classList.remove("open"); document.body.style.overflow=""; }
+$("cardClassic").onclick=()=>openSheet("classic");
+$("cardDesign").onclick=()=>openSheet("design");
+$("closeBtn").onclick=closeSheet;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
+
+/* الإرسال */
+let lastMsg="";
+$("orderForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const design=state.type==="design";
+  const color = state.color || $("customColor").value.trim();
+  const name=$("cname").value.trim(), phone=$("cphone").value.trim();
+  let m="";
+  if(!design && !color) m="اختاري لونًا أو اكتبي اللون المطلوب.";
+  else if(design && !state.files.length) m="ارفقي صورة التصميم.";
+  else if(!state.length) m="اختاري الطول.";
+  else if(!state.shape) m="اختاري الشكل.";
+  else if(!state.date) m="اختاري تاريخًا متاحًا.";
+  else if(!name) m="اكتبي اسمك.";
+  else if(phone.replace(/\D/g,"").length<9) m="اكتبي رقم واتساب صحيح.";
+  $("err").textContent=m; if(m) return;
+
+  const ref="N-"+Math.floor(1000+Math.random()*9000);
+  const type = design?"أظافر بدزاين":"أظافر كلاسيك";
+  const mods = $("mods").value.trim();
+  const rows=[["نوع الطلب",type]];
+  if(design){ rows.push(["الصور المرفقة",state.files.length+" (ترسل في المحادثة)"]); if(mods) rows.push(["التعديلات",mods]); }
+  else rows.push(["اللون",color]);
+  rows.push(["الطول",state.length],["الشكل",state.shape],["الموعد",state.date],["الاسم",name],["الواتساب",phone]);
+
+  $("sumList").innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd></dd>`).join("");
+  $("sumList").querySelectorAll("dd").forEach((dd,i)=>{ dd.textContent=rows[i][1]; });
+  $("ref").textContent="رقم الطلب "+ref;
+
+  lastMsg="طلب جديد "+ref+"\n"+rows.map(r=>r[0]+": "+r[1]).join("\n")+(design?"\nسأرسل صور التصميم هنا في المحادثة.":"");
+  $("waLink").href="https://wa.me/"+OWNER_WHATSAPP+"?text="+encodeURIComponent(lastMsg);
+  $("orderForm").hidden=true; $("done").hidden=false; $("sheet").scrollTop=0;
+});
+$("copyBtn").onclick=async()=>{ try{ await navigator.clipboard.writeText(lastMsg); $("copyBtn").textContent="تم النسخ"; }catch(_){ $("copyBtn").textContent="انسخي النص يدويًا من الملخص"; } };
+$("againBtn").onclick=()=>{
+  Object.assign(state,{color:null,length:null,shape:null,date:null,files:[]});
+  document.querySelectorAll("#sheet [aria-pressed=true]").forEach(b=>b.setAttribute("aria-pressed","false"));
+  $("orderForm").reset(); drawThumbs(); $("copyBtn").textContent="نسخ نص الطلب"; closeSheet();
+};
+
+/* ===== حركة الزجاجة والصب (إحداثيات الشعار 1050x600) ===== */
+(function(){
+  const stage=$("stage"), cv=$("liquid"), ctx=cv.getContext("2d"), bottle=$("bottle");
+  const COL="#8d695a", MX=628, MY=203, LX=633, LY=394, PC=[603,416], PRX=82, PRY=27, PERIOD=8;
+  const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+  let K=1, t0=performance.now(), last=t0, head=0, tail=0, ripples=[], drops=[], rt=0, dt0=0;
+  function size(){ const r=stage.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); K=cv.width/1050; }
+  new ResizeObserver(size).observe(stage); size();
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function frame(now,dt,tt){
+    const p=((tt)%PERIOD)/PERIOD;
+    const f=ss(.08,.3,p)-ss(.7,.9,p);                 // قوة الصب
+    const cum=p<.9? ss(.3,.78,p) : 1-ss(.9,1,p);      // امتلاء البركة
+    bottle.style.transform="rotate("+(3-12*f+Math.sin(tt*2.1)*.6*f)+"deg)";
+    if(f>.12){ if(head<1) head=Math.min(1,head+dt*1.7); tail=0; }
+    else { if(head>=1||tail>0) tail+=dt*1.9; if(tail>=1){head=0;tail=0;} if(head<1&&tail===0&&f<=.12) head=Math.max(0,head-dt*3); }
+    const landing=head>=.98&&tail<.9&&f>.12;
+    rt-=dt; if(landing&&rt<=0){ ripples.push({r:0,a:.9}); rt=.5; }
+    dt0-=dt; if(landing&&dt0<=0){ dt0=.09; for(let i=0;i<2;i++) drops.push({x:LX,y:LY+4,vx:(Math.random()-.5)*90,vy:-(50+Math.random()*80),l:0,r:1.4+Math.random()*2}); }
+    ctx.setTransform(K,0,0,K,0,0); ctx.clearRect(0,0,1050,600);
+    // البركة
+    const L=.3+.7*cum, wob=1+Math.sin(tt*3)*.012*f;
+    ctx.fillStyle=COL; ctx.beginPath(); ctx.ellipse(PC[0],PC[1],PRX*L*wob,PRY*L,0,0,7); ctx.fill();
+    ctx.fillStyle="rgba(255,235,210,.28)"; ctx.beginPath(); ctx.ellipse(PC[0]-PRX*L*.35,PC[1]-PRY*L*.35,PRX*L*.32,PRY*L*.16,-.12,0,7); ctx.fill();
+    // موجات
+    ctx.save(); ctx.beginPath(); ctx.ellipse(PC[0],PC[1],PRX*L,PRY*L,0,0,7); ctx.clip();
+    ripples.forEach(o=>{ o.r+=dt*46; o.a-=dt*.7; if(o.a>0){ ctx.strokeStyle="rgba(255,236,214,"+o.a+")"; ctx.lineWidth=1.6; ctx.beginPath(); ctx.ellipse(LX,LY+10,o.r,o.r*.3,0,0,7); ctx.stroke(); }});
+    ctx.restore(); ripples=ripples.filter(o=>o.a>0);
+    // الخيط
+    if(head>0&&tail<1){
+      const a=tail,b=head,N=44,Lp=[],Rp=[];
+      for(let i=0;i<=N;i++){ const s=a+(b-a)*i/N;
+        const cx=MX+(LX-MX)*s+Math.sin(s*15-tt*9)*2.4*(.3+s)-8*Math.sin(Math.PI*Math.min(1,s*3))*(1-s)*.5;
+        const cy=MY+(LY-MY)*s;
+        let w=(2+9*Math.max(f,head>=1?.25:f))*(.8+.2*Math.sin(s*20-tt*7)); if(b<1) w*=Math.min(1,(b-s)*14+.35); if(tail>0) w*=Math.min(1,(s-a)*10+.2);
+        Lp.push([cx-w/2,cy]); Rp.push([cx+w/2,cy]); }
+      ctx.fillStyle=COL; ctx.beginPath(); Lp.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); Rp.reverse().forEach(q=>ctx.lineTo(q[0],q[1])); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle="rgba(255,225,200,.35)"; ctx.lineWidth=1.4; ctx.beginPath(); Lp.forEach((q,i)=>{const x=q[0]+2.5; i?ctx.lineTo(x,q[1]):ctx.moveTo(x,q[1]);}); ctx.stroke();
+      if(b<1){ const q=Lp[Lp.length-1], r=Rp[0]; ctx.fillStyle=COL; ctx.beginPath(); ctx.arc((q[0]+r[0])/2,q[1]+1,Math.max(2,(r[0]-q[0])/2+1),0,7); ctx.fill(); }
+    }
+    // رذاذ
+    ctx.fillStyle=COL; drops.forEach(d=>{ d.l+=dt; d.vy+=300*dt; d.x+=d.vx*dt; d.y+=d.vy*dt; ctx.globalAlpha=Math.max(0,1-d.l/.75); ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,7); ctx.fill(); });
+    ctx.globalAlpha=1; drops=drops.filter(d=>d.l<.75&&d.y<PC[1]+8);
+  }
+  if(reduce){ head=1; frame(0,0,PERIOD*.55); return; }
+  function loop(now){ const dt=Math.min(.05,(now-last)/1000); last=now; frame(now,dt,(now-t0)/1000); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+  stage.addEventListener("click",()=>{ t0=performance.now()-PERIOD*1000*.12; head=0; tail=0; });
+})();
+</script>
+</body>
+</html>
